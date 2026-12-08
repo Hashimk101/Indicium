@@ -5,18 +5,17 @@
 # INDICIUM
 ### Forensic Case Management System
 
-![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![JavaFX](https://img.shields.io/badge/JavaFX-25-0097A7?style=for-the-badge&logo=java&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)
+![Java](https://img.shields.io/badge/Java-25-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![JavaFX](https://img.shields.io/badge/JavaFX-21.0.2-0097A7?style=for-the-badge&logo=java&logoColor=white)
+![Database](https://img.shields.io/badge/JDBC-PostgreSQL%20driver-3ECF8E?style=for-the-badge&logo=postgresql&logoColor=white)
 ![HikariCP](https://img.shields.io/badge/HikariCP-Pooling-FF6F00?style=for-the-badge&logoColor=white)
-![Status](https://img.shields.io/badge/Status-Active-2E7D32?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-7B1FA2?style=for-the-badge)
 ![Contributors](https://img.shields.io/badge/Contributors-3-0097A7?style=for-the-badge&logo=github&logoColor=white)
 
-*A full-stack desktop platform for managing forensic investigations,*
-*evidence chain-of-custody, and secure administrative oversight.*
+*A desktop application for managing forensic investigations,*
+*evidence tracking, chain-of-custody workflows, and administration.*
 
-[Features](#-features) · [Screenshots](#-screenshots) · [Quick Start](#-quick-start) · [Docs](#-documentation) · [Team](#-team)
+[Features](#-features) · [Screenshots](#-screenshots) · [Build and Run](#-build-and-run) · [Docs](#-documentation) · [Contributors](#-contributors)
 
 </div>
 
@@ -24,55 +23,22 @@
 
 ## 📌 Overview
 
-**Indicium** is a desktop forensic case management system built with **Java**, **JavaFX**, and **Supabase (PostgreSQL)**. It centralizes the full investigative workflow — from case creation and evidence ingestion to timeline tracking, integrity verification, and emergency system controls.
+**Indicium** is a JavaFX desktop application for forensic case management. It includes case and evidence workflows, timeline tracking, integrity verification, audit logging, and administrative controls.
 
-Designed with a real-world forensic environment in mind, Indicium enforces **role-based access control**, maintains a **tamper-evident audit log**, and provides administrators with powerful tools including an **emergency lockdown kill switch**.
+The build sets Java source/target compatibility to 25 and declares JavaFX 21.0.2 and PostgreSQL JDBC 42.7.3. Database configuration is read from `database.properties`. The checked-in setup SQL uses MySQL syntax, so the script and declared driver need to be aligned before database setup.
 
-> Built as a team project by 3 contributors as part of a Software Design and Analysis SDA course.
+GitHub lists three repository contributors. The available local history does not establish course, schedule, or database-selection history.
 
 ---
 
 ## ✨ Features
 
-### 🗂️ Case Management
-- Create, edit, lock, and archive cases with a single click
-- Filter by status, priority, and date range
-- Overflow context menu with role-aware actions *(admin-only lock/archive)*
-- Live count badges — Active, Archived, Locked
-
-### 🔬 Evidence Module
-- Upload evidence via **drag & drop** or file browser
-- **Bulk import** an entire folder in one operation
-- SHA-256 hash fingerprinting on every file at ingest
-- One-click **integrity verification** — detects tampering instantly
-- **OS-native file viewer** — opens any file in the system's default app
-- Cross-case evidence linking with a dedicated Link Manager
-- Evidence statuses: `Verified` · `Collected` · `Linked` · `Archived` · `Discarded`
-
-### 📅 Timeline
-- Attach timestamped events to any case
-- Chronological event log per investigation
-
-### 🔐 Identity & Access Control
-- SHA-256 password hashing
-- Role-Based Access Control — `ADMIN` / `INVESTIGATOR`
-- Temporary password flow for new user provisioning
-- Live password strength indicator
-- Admin-driven Identity Manager for user creation and role assignment
-
-### 🛡️ Integrity Manager *(Admin Only)*
-- Real-time **System Online / System Locked** status chip
-- **Emergency Lockdown Kill Switch** — terminates all non-admin sessions instantly
-- Secondary security code required to activate
-- Full audit trail on every lockdown and lift event
-
-### 📊 Home Dashboard
-- Real-time metrics: Active Cases · Evidence Items · Timeline Events · Audit Entries
-- Personalized session greeting with avatar initials
-
-### 📋 Audit Log
-- Every critical action is logged with user ID, timestamp, and category
-- Categories: `SECURITY` · `EVIDENCE` · `CASE` · `ACCESS`
+The source includes modules for cases, evidence, timelines, correlation links,
+notes and tasks, reports, identity management, and audit logging. `HashGenerator`
+provides SHA-256 file hashing; login uses SHA-256 password hashing. The
+application also includes admin/investigator roles and system-lockdown code.
+See [Architecture](ARCHITECTURE.md) for the application flow and
+[Constraints](CONSTRAINTS.md) for security and deployment caveats.
 
 ---
 
@@ -89,16 +55,17 @@ Designed with a real-world forensic environment in mind, Indicium enforces **rol
 
 ---
 
-## ⚡ Quick Start
+## ⚡ Build and Run
 
 ```bash
 git clone https://github.com/Hashimk101/indicium.git
 cd indicium
-# Fill in your Supabase credentials in db.properties
+# Configure database.properties in the project working directory.
+# It must define db.url and may define db.user and db.password.
 mvn clean javafx:run
 ```
 
-> Full setup instructions → **[docs/SETUP.md](docs/SETUP.md)**
+The Maven JavaFX plugin starts `com.indicium.ui.InvestigationDashBoard`. A compatible database and schema must be configured separately; see [Architecture](ARCHITECTURE.md) and [Constraints](CONSTRAINTS.md) for the current driver/schema mismatch.
 
 ---
 
@@ -106,37 +73,23 @@ mvn clean javafx:run
 
 | Document | Description |
 |----------|-------------|
-| [📐 Architecture](docs/ARCHITECTURE.md) | Project structure, design patterns, and system design |
-| [🗄️ Database](docs/DATABASE.md) | Full schema, entity relationships, and Supabase config |
-| [🔒 Security](docs/SECURITY.md) | RLS policies, RBAC model, and access control design |
-| [🚀 Setup](docs/SETUP.md) | Prerequisites, installation, and configuration guide |
-
----
-
-## 🧪 Demo Data
-
-The system ships with a curated set of real-world famous cases for demonstration:
-
-| # | Case | Type | Status |
-|---|------|------|--------|
-| 1 | Zodiac Killer | Serial Murder | 🔴 Open |
-
+| [📐 Architecture](ARCHITECTURE.md) | Actual source layout, JavaFX flow, and database layer |
+| [⚖️ Constraints](CONSTRAINTS.md) | Verified implementation constraints and known tradeoffs |
 
 ---
 
 ## 🛠️ Built With
 
-- **[Java 21](https://openjdk.org/)** — Core application language
-- **[JavaFX 25](https://openjfx.io/)** — Desktop UI framework
-- **[Supabase](https://supabase.com/)** — Hosted PostgreSQL backend
-- **[PostgreSQL JDBC Driver](https://jdbc.postgresql.org/)** — Database connectivity
+- **[Java 25](https://openjdk.org/)** — Maven compiler source/target
+- **[JavaFX 21.0.2](https://openjfx.io/)** — Desktop UI framework
+- **[PostgreSQL JDBC Driver 42.7.3](https://jdbc.postgresql.org/)** — Declared JDBC driver
 - **[HikariCP](https://github.com/brettwooldridge/HikariCP)** — High-performance connection pooling
+- **[iText 5.5.13.3](https://itextpdf.com/)** — PDF generation dependency
 - **[Maven](https://maven.apache.org/)** — Build and dependency management
-- **[Icons8](https://icons8.com/)** — UI iconography
 
 ---
 
-## 👥 Team
+## 👥 Contributors
 
 <table>
   <tr>
@@ -174,8 +127,8 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
 
 <div align="center">
 
-*Built as a collaborative team project demonstrating full-stack Java desktop development,*
-*forensic data management, and secure system design.*
+*Built as a collaborative project demonstrating Java desktop development,*
+*forensic data management, and administrative workflows.*
 
 ⭐ **Star this repo if you found it useful!**
 
